@@ -19,19 +19,24 @@ ReportGen 是一个本地运行的 EduCoder 实验报告生成工具。用户 cl
 需要 Python 3.11+。
 
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/Wu-LQUE/AutoReport.git
 cd AutoReport
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -U pip
-.\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+python -m pip install -e .
+python -m playwright install chromium
 ```
+
+PowerShell 里不是 `source`，而是 `.\.venv\Scripts\Activate.ps1`。macOS/Linux 用户可以用 `source .venv/bin/activate`。
+
+`Activate.ps1` 只负责激活虚拟环境；`pip install -e .` 负责安装 ReportGen 和 Python 依赖；`playwright install chromium` 负责下载 EduCoder 采集要用的浏览器内核。
 
 安装后可以使用模块入口或命令入口：
 
 ```powershell
-.\.venv\Scripts\python.exe -m reportgen --help
-.\.venv\Scripts\reportgen.exe --help
+python -m reportgen --help
+reportgen --help
 ```
 
 如果需要导出 PDF，还需要本机安装 XeLaTeX 和 `latexmk`。如果需要在 Windows 上刷新 Word 原生目录字段，需要安装 Microsoft Word 或 LibreOffice 相关工具链。
@@ -41,7 +46,7 @@ python -m venv .venv
 推荐从 TUI 开始：
 
 ```powershell
-.\.venv\Scripts\python.exe -m reportgen --workspace report_projects tui
+python -m reportgen --workspace report_projects tui
 ```
 
 首次启动会要求输入：
@@ -67,7 +72,7 @@ https://www.educoder.net/classrooms/aimfyw6z/shixun_homework
 ReportGen 使用 OpenAI-compatible Chat Completions 接口。可以运行下面命令查看常见 provider 示例：
 
 ```powershell
-.\.venv\Scripts\python.exe -m reportgen llm-presets
+python -m reportgen llm-presets
 ```
 
 常见写法：
@@ -95,7 +100,7 @@ model: glm-4-flash
 命令行配置工作区：
 
 ```powershell
-.\.venv\Scripts\python.exe -m reportgen --workspace report_projects projects config `
+python -m reportgen --workspace report_projects projects config `
   --educoder-username "your-account" `
   --educoder-password "your-password" `
   --llm-base-url "https://api.openai.com/v1" `
@@ -108,7 +113,7 @@ model: glm-4-flash
 创建项目：
 
 ```powershell
-.\.venv\Scripts\python.exe -m reportgen --workspace report_projects projects create `
+python -m reportgen --workspace report_projects projects create `
   --name discrete-math `
   --template "C:\path\teacher-template.docx" `
   --url "https://www.educoder.net/classrooms/aimfyw6z/announcement" `
@@ -118,7 +123,7 @@ model: glm-4-flash
 生成项目：
 
 ```powershell
-.\.venv\Scripts\python.exe -m reportgen --workspace report_projects projects run discrete-math `
+python -m reportgen --workspace report_projects projects run discrete-math `
   --formats docx,tex,pdf `
   --llm-workers 3
 ```
@@ -126,7 +131,7 @@ model: glm-4-flash
 只从已有 `report_data.json` 重新导出：
 
 ```powershell
-.\.venv\Scripts\python.exe -m reportgen --workspace report_projects projects export discrete-math `
+python -m reportgen --workspace report_projects projects export discrete-math `
   --formats docx
 ```
 
@@ -166,6 +171,6 @@ report_projects/
 ## 测试
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m compileall -q src tests
+python -m unittest discover -s tests -v
+python -m compileall -q src tests
 ```
